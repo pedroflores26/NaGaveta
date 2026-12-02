@@ -2,13 +2,11 @@
 <?php
 
 require_once __DIR__ . '/../resposta.php';
+require_once __DIR__ . '/conflitos.php';
 
 exigirMetodo('POST');
 
 $usuarioId = exigirLogin();
-
-require_once __DIR__ . '/../db.php';
-
 $dados = lerEntrada();
 
 $id = filter_var($dados['id'] ?? null, FILTER_VALIDATE_INT);
@@ -16,21 +14,23 @@ $golsCasa = filter_var($dados['gols_casa'] ?? null, FILTER_VALIDATE_INT);
 $golsFora = filter_var($dados['gols_fora'] ?? null, FILTER_VALIDATE_INT);
 
 if (!$id || $id <= 0) {
-    erro('ID da partida inválido.', 400);
+    erro('ID da partida inválido.');
 }
 
 if (
     $golsCasa === false || $golsCasa === null || $golsCasa < 0 ||
     $golsFora === false || $golsFora === null || $golsFora < 0
 ) {
-    erro('Informe um placar válido.', 400);
+    erro('Informe um placar válido.');
 }
 
+require_once __DIR__ . '/../db.php';
+
 try {
+
     $pdo->beginTransaction();
 
-    // Verifica se a partida pertence a uma carreira do usuário.
-    $sql = "
+    $stmt = $pdo->prepare("
         SELECT c.id, c.status
         FROM calendario c
         INNER JOIN temporadas t ON t.id = c.temporada_id
@@ -38,34 +38,36 @@ try {
         WHERE c.id = ?
           AND ca.usuario_id = ?
         FOR UPDATE
-    ";
+    ");
 
-    $stmt = $pdo->prepare($sql);
     $stmt->execute([$id, $usuarioId]);
 
     $partida = $stmt->fetch();
 
     if (!$partida) {
-        $pdo->rollBack();
-        erro('Partida não encontrada.', 404);
+        throw new AgendaException('Partida não encontrada.', 404);
     }
 
-    if ($partida['status'] === 'FINALIZADA') {
-        $pdo->rollBack();
-        erro('Esta partida já foi finalizada.', 409);
+    if ($partida['status'] !== 'EM_ANDAMENTO') {
+        throw new AgendaException(
+            'Somente partidas em andamento podem ser finalizadas.',
+            409
+        );
     }
 
-    // Registra o placar e finaliza a partida.
-    $sql = "
+    $stmt = $pdo->prepare("
         UPDATE calendario
         SET gols_casa = ?,
             gols_fora = ?,
             status = 'FINALIZADA'
         WHERE id = ?
-    ";
+    ");
 
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$golsCasa, $golsFora, $id]);
+    $stmt->execute([
+        $golsCasa,
+        $golsFora,
+        $id
+    ]);
 
     $pdo->commit();
 
@@ -73,14 +75,23 @@ try {
         'sucesso' => true,
         'mensagem' => 'Partida finalizada com sucesso.',
         'partida' => [
-            'id' => $id,
+            'id' => (int) $id,
             'gols_casa' => $golsCasa,
             'gols_fora' => $golsFora,
             'status' => 'FINALIZADA'
         ]
-    ], 200);
+    ]);
+
+} catch (AgendaException $e) {
+
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+
+    erro($e->getMessage(), $e->httpStatus);
 
 } catch (Throwable $e) {
+
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
     }

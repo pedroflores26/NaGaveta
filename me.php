@@ -1,21 +1,61 @@
+
 <?php
-// Quem está logado? Útil para o front checar a sessão (e para proteger outras rotas).
+
 require_once __DIR__ . '/resposta.php';
 
 exigirMetodo('GET');
 
+// Verifica autenticação
 $id = exigirLogin();
 
-require_once __DIR__ . '/../config/db.php';
+// Conecta ao banco
+require_once __DIR__ . '/db.php';
 
-$stmt = $pdo->prepare('SELECT id, nome, email FROM usuarios WHERE id = ?');
+// Busca os dados do usuário
+$stmt = $pdo->prepare("
+    SELECT id, nome, email
+    FROM usuarios
+    WHERE id = ?
+    LIMIT 1
+");
+
 $stmt->execute([$id]);
+
 $usuario = $stmt->fetch();
 
-if (!$usuario) {   // usuário apagado com sessão ainda aberta
+// Verifica se o usuário ainda existe
+if (!$usuario) {
+
     $_SESSION = [];
+
+    if (ini_get('session.use_cookies')) {
+
+        $cookie = session_get_cookie_params();
+
+        setcookie(
+            session_name(),
+            '',
+            [
+                'expires' => time() - 3600,
+                'path' => $cookie['path'],
+                'domain' => $cookie['domain'],
+                'secure' => $cookie['secure'],
+                'httponly' => $cookie['httponly'],
+                'samesite' => $cookie['samesite'] ?? 'Lax'
+            ]
+        );
+    }
+
     session_destroy();
-    erro('Não autenticado', 401);
+
+    erro('Não autenticado.', 401);
 }
 
-responder(['sucesso' => true, 'usuario' => $usuario]);
+responder([
+    'sucesso' => true,
+    'usuario' => [
+        'id' => (int) $usuario['id'],
+        'nome' => $usuario['nome'],
+        'email' => $usuario['email']
+    ]
+]);

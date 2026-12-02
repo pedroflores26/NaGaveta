@@ -1,12 +1,17 @@
 
 <?php
 
-/**
- * Bloqueia os clubes durante a operação e verifica
- * se algum deles já possui partida no mesmo horário.
- *
- * Deve ser chamado dentro de uma transação.
- */
+class AgendaException extends RuntimeException
+{
+    public int $httpStatus;
+
+    public function __construct(string $mensagem, int $status)
+    {
+        parent::__construct($mensagem);
+        $this->httpStatus = $status;
+    }
+}
+
 function bloquearEVerificarConflito(
     PDO $pdo,
     int $clubeCasa,
@@ -15,12 +20,15 @@ function bloquearEVerificarConflito(
     ?int $ignorarPartidaId = null
 ): void {
 
-    if ($clubeCasa <= 0 || $clubeFora <= 0 || $clubeCasa === $clubeFora) {
-        erro('Os clubes informados são inválidos.', 400);
+    if (
+        $clubeCasa <= 0 ||
+        $clubeFora <= 0 ||
+        $clubeCasa === $clubeFora
+    ) {
+        throw new AgendaException('Clubes inválidos.', 400);
     }
 
-    // Bloqueia os clubes sempre em ordem crescente,
-    // reduzindo a possibilidade de deadlocks.
+    // Bloqueia os clubes em ordem crescente.
     $clubes = [$clubeCasa, $clubeFora];
     sort($clubes);
 
@@ -34,12 +42,13 @@ function bloquearEVerificarConflito(
 
     $stmt->execute($clubes);
 
-    if ($stmt->rowCount() !== 2) {
-        erro('Um ou mais clubes não foram encontrados.', 404);
+    if (count($stmt->fetchAll()) !== 2) {
+        throw new AgendaException(
+            'Um ou mais clubes não foram encontrados.',
+            404
+        );
     }
 
-    // Procura partidas que envolvam qualquer um dos clubes
-    // no mesmo horário.
     $sql = "
         SELECT id
         FROM calendario
@@ -69,8 +78,8 @@ function bloquearEVerificarConflito(
     $stmt->execute($parametros);
 
     if ($stmt->fetch()) {
-        erro(
-            'Um dos clubes já possui uma partida marcada nesse horário.',
+        throw new AgendaException(
+            'Um dos clubes já possui partida marcada nesse horário.',
             409
         );
     }

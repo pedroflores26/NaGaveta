@@ -19,56 +19,62 @@ $jogadorId = filter_var(
     FILTER_VALIDATE_INT
 );
 
-// Valida os IDs
 if (!$equipeId || $equipeId <= 0) {
-    erro('ID da equipe inválido.', 400);
+    erro('ID da equipe inválido.');
 }
 
 if (!$jogadorId || $jogadorId <= 0) {
-    erro('ID do jogador inválido.', 400);
+    erro('ID do jogador inválido.');
 }
 
 require_once __DIR__ . '/../db.php';
 
 try {
+
     $pdo->beginTransaction();
 
-    // Verifica se a equipe pertence ao usuário
-    $sql = "SELECT id
-            FROM equipes
-            WHERE id = ? AND usuario_id = ?
-            FOR UPDATE";
+    // Verifica e bloqueia a equipe
+    $stmt = $pdo->prepare("
+        SELECT id
+        FROM equipes
+        WHERE id = ?
+          AND usuario_id = ?
+        FOR UPDATE
+    ");
 
-    $stmt = $pdo->prepare($sql);
     $stmt->execute([$equipeId, $usuarioId]);
 
     if (!$stmt->fetch()) {
+        $pdo->rollBack();
         erro('Equipe não encontrada.', 404);
     }
 
-    // Verifica se o jogador está no elenco
-    $sql = "SELECT id
-            FROM elenco
-            WHERE equipe_id = ?
-              AND jogador_id = ?
-              AND ativo = 1
-            FOR UPDATE";
+    // Busca jogador ativo no elenco
+    $stmt = $pdo->prepare("
+        SELECT id
+        FROM elenco
+        WHERE equipe_id = ?
+          AND jogador_id = ?
+          AND ativo = 1
+        FOR UPDATE
+    ");
 
-    $stmt = $pdo->prepare($sql);
     $stmt->execute([$equipeId, $jogadorId]);
 
     $contratacao = $stmt->fetch();
 
     if (!$contratacao) {
+        $pdo->rollBack();
         erro('Jogador não encontrado no elenco.', 404);
     }
 
-    // Desativa o jogador sem devolver dinheiro
-    $sql = "UPDATE elenco
-            SET ativo = 0
-            WHERE id = ?";
+    // Dispensa sem devolver dinheiro
+    $stmt = $pdo->prepare("
+        UPDATE elenco
+        SET ativo = 0
+        WHERE id = ?
+    ");
 
-    $stmt = $pdo->prepare($sql);
     $stmt->execute([$contratacao['id']]);
 
     $pdo->commit();
