@@ -82,7 +82,7 @@ $sql = "
             SUM(resultados.gols_pro - resultados.gols_contra) AS saldo_gols
 
         FROM (
-            // Resultados dos mandantes
+            -- Resultados dos mandantes
             SELECT
                 clube_casa_id AS clube_id,
                 gols_casa AS gols_pro,
@@ -106,7 +106,7 @@ $sql = "
 
             UNION ALL
 
-            // Resultados dos visitantes
+            -- Resultados dos visitantes
             SELECT
                 clube_fora_id AS clube_id,
                 gols_fora AS gols_pro,

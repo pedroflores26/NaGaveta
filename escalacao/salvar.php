@@ -1,0 +1,59 @@
+<?php
+require_once __DIR__ . '/../resposta.php';
+require_once __DIR__ . '/../inc/escalacao.php';
+exigirMetodo('POST', 'PUT');
+$usuarioId = exigirLogin();
+$d = lerEntrada();
+$equipeId = filter_var($d['equipe_id'] ?? null, FILTER_VALIDATE_INT);
+$formacaoId = filter_var($d['formacao_id'] ?? null, FILTER_VALIDATE_INT);
+$lista = $d['jogadores'] ?? null;
+if (!$equipeId || $equipeId <= 0 || !$formacaoId || $formacaoId <= 0 || !is_array($lista)) erro('Dados inválidos.');
+require_once __DIR__ . '/../db.php';
+
+try {
+    $pdo->beginTransaction();
+    $s = $pdo->prepare("SELECT id FROM equipes WHERE id = ? AND usuario_id = ? FOR UPDATE");
+    $s->execute([$equipeId, $usuarioId]);
+    if (!$s->fetch()) { $pdo->rollBack(); erro('Equipe não encontrada.', 404); }
+
+    $s = $pdo->prepare("SELECT * FROM formacoes WHERE id = ?");
+    $s->execute([$formacaoId]);
+    $f = $s->fetch();
+    if (!$f) { $pdo->rollBack(); erro('Formação inválida.'); }
+    $slots = slotsDaFormacao($f);
+
+    $mapa = [];
+    foreach ($lista as $it) {
+        $slot = (string) ($it['posicao_campo'] ?? '');
+        $jid = filter_var($it['jogador_id'] ?? null, FILTER_VALIDATE_INT);
+        if (!$jid || $jid <= 0 || isset($mapa[$slot])) { $pdo->rollBack(); erro('Escalação inválida.'); }
+        $mapa[$slot] = $jid;
+    }
+    $chaves = array_keys($mapa); sort($chaves); $esperado = $slots; sort($esperado);
+    if ($chaves !== $esperado) { $pdo->rollBack(); erro('A escalação deve preencher exatamente as ' . count($slots) . ' posições da formação.'); }
+    if (count(array_unique($mapa)) !== count($mapa)) { $pdo->rollBack(); erro('Jogador repetido na escalação.'); }
+
+    $s = $pdo->prepare("SELECT j.id, j.posicao FROM elenco e INNER JOIN jogadores j ON j.id = e.jogador_id WHERE e.equipe_id = ? AND e.ativo = 1");
+    $s->execute([$equipeId]);
+    $pos = array_column($s->fetchAll(), 'posicao', 'id');
+    foreach ($mapa as $slot => $jid) {
+        if (!isset($pos[$jid])) { $pdo->rollBack(); erro('Jogador fora do elenco.', 409); }
+        if ($pos[$jid] !== preg_replace('/\d+/', '', $slot)) { $pdo->rollBack(); erro("Jogador não joga na posição $slot.", 409); }
+    }
+
+    $s = $pdo->prepare("SELECT id FROM escalacoes WHERE equipe_id = ? AND modo = 'CARREIRA' AND rodada_id IS NULL");
+    $s->execute([$equipeId]);
+    foreach ($s->fetchAll(PDO::FETCH_COLUMN) as $eid) {
+        $pdo->prepare("DELETE FROM escalacao_jogadores WHERE escalacao_id = ?")->execute([$eid]);
+        $pdo->prepare("DELETE FROM escalacoes WHERE id = ?")->execute([$eid]);
+    }
+    $pdo->prepare("INSERT INTO escalacoes (equipe_id, rodada_id, formacao_id, modo) VALUES (?, NULL, ?, 'CARREIRA')")->execute([$equipeId, $formacaoId]);
+    $eid = (int) $pdo->lastInsertId();
+    $ins = $pdo->prepare("INSERT INTO escalacao_jogadores (escalacao_id, jogador_id, posicao_campo, numero_camisa) VALUES (?, ?, ?, ?)");
+    foreach ($slots as $i => $slot) $ins->execute([$eid, $mapa[$slot], $slot, $i + 1]);
+    $pdo->commit();
+} catch (Throwable $e) {
+    if ($pdo->inTransaction()) $pdo->rollBack();
+    throw $e;
+}
+responder(['sucesso' => true, 'mensagem' => 'Escalação salva com sucesso!']);
