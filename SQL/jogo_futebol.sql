@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 07/12/2026 às 19:30
--- Versão do servidor: 10.4.28-MariaDB
--- Versão do PHP: 8.2.4
+-- Tempo de geração: 08/12/2026 às 17:01
+-- Versão do servidor: 10.4.32-MariaDB
+-- Versão do PHP: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -888,6 +888,71 @@ CREATE TABLE `rodadas_online` (
 -- --------------------------------------------------------
 
 --
+-- Estrutura para tabela `salas_online`
+--
+
+CREATE TABLE `salas_online` (
+  `id` int(11) NOT NULL,
+  `codigo` varchar(12) NOT NULL,
+  `criador_id` int(11) NOT NULL,
+  `status` enum('aguardando','iniciada','finalizada') NOT NULL DEFAULT 'aguardando',
+  `max_jogadores` tinyint(4) NOT NULL DEFAULT 2,
+  `criada_em` timestamp NULL DEFAULT current_timestamp(),
+  `iniciada_em` datetime DEFAULT NULL,
+  `finalizada_em` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `salas_online`
+--
+
+INSERT INTO `salas_online` (`id`, `codigo`, `criador_id`, `status`, `max_jogadores`, `criada_em`, `iniciada_em`, `finalizada_em`) VALUES
+(1, '50CF663E', 1, 'iniciada', 2, '2026-12-08 15:34:45', '2026-12-08 12:36:09', NULL),
+(2, 'AB0903EE', 1, 'iniciada', 2, '2026-12-08 15:48:47', '2026-12-08 12:49:01', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `salas_online_configuracoes`
+--
+
+CREATE TABLE `salas_online_configuracoes` (
+  `id` int(11) NOT NULL,
+  `sala_id` int(11) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `nome_time` varchar(100) NOT NULL DEFAULT 'Meu Time',
+  `formacao_id` int(11) DEFAULT NULL,
+  `logo_path` varchar(255) DEFAULT NULL,
+  `pronto` tinyint(1) NOT NULL DEFAULT 0,
+  `atualizado_em` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `salas_online_jogadores`
+--
+
+CREATE TABLE `salas_online_jogadores` (
+  `id` int(11) NOT NULL,
+  `sala_id` int(11) NOT NULL,
+  `usuario_id` int(11) NOT NULL,
+  `entrou_em` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `salas_online_jogadores`
+--
+
+INSERT INTO `salas_online_jogadores` (`id`, `sala_id`, `usuario_id`, `entrou_em`) VALUES
+(1, 1, 1, '2026-12-08 15:34:45'),
+(2, 1, 2, '2026-12-08 15:35:46'),
+(3, 2, 1, '2026-12-08 15:48:47'),
+(4, 2, 2, '2026-12-08 15:48:57');
+
+-- --------------------------------------------------------
+
+--
 -- Estrutura para tabela `temporadas`
 --
 
@@ -1102,6 +1167,29 @@ ALTER TABLE `rodadas_online`
   ADD UNIQUE KEY `liga_id` (`liga_id`,`numero`);
 
 --
+-- Índices de tabela `salas_online`
+--
+ALTER TABLE `salas_online`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `codigo` (`codigo`);
+
+--
+-- Índices de tabela `salas_online_configuracoes`
+--
+ALTER TABLE `salas_online_configuracoes`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_sala_usuario` (`sala_id`,`usuario_id`),
+  ADD KEY `fk_online_config_usuario` (`usuario_id`),
+  ADD KEY `fk_online_config_formacao` (`formacao_id`);
+
+--
+-- Índices de tabela `salas_online_jogadores`
+--
+ALTER TABLE `salas_online_jogadores`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `jogador_por_sala` (`sala_id`,`usuario_id`);
+
+--
 -- Índices de tabela `temporadas`
 --
 ALTER TABLE `temporadas`
@@ -1238,6 +1326,24 @@ ALTER TABLE `pontuacao_jogadores`
 --
 ALTER TABLE `rodadas_online`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de tabela `salas_online`
+--
+ALTER TABLE `salas_online`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT de tabela `salas_online_configuracoes`
+--
+ALTER TABLE `salas_online_configuracoes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de tabela `salas_online_jogadores`
+--
+ALTER TABLE `salas_online_jogadores`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de tabela `temporadas`
@@ -1387,6 +1493,20 @@ ALTER TABLE `pontuacao_jogadores`
 --
 ALTER TABLE `rodadas_online`
   ADD CONSTRAINT `rodadas_online_ibfk_1` FOREIGN KEY (`liga_id`) REFERENCES `ligas_online` (`id`);
+
+--
+-- Restrições para tabelas `salas_online_configuracoes`
+--
+ALTER TABLE `salas_online_configuracoes`
+  ADD CONSTRAINT `fk_online_config_formacao` FOREIGN KEY (`formacao_id`) REFERENCES `formacoes` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fk_online_config_sala` FOREIGN KEY (`sala_id`) REFERENCES `salas_online` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_online_config_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE CASCADE;
+
+--
+-- Restrições para tabelas `salas_online_jogadores`
+--
+ALTER TABLE `salas_online_jogadores`
+  ADD CONSTRAINT `fk_online_sala` FOREIGN KEY (`sala_id`) REFERENCES `salas_online` (`id`) ON DELETE CASCADE;
 
 --
 -- Restrições para tabelas `temporadas`
