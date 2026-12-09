@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 09/12/2026 às 20:36
+-- Tempo de geração: 09/12/2026 às 21:04
 -- Versão do servidor: 10.11.19-MariaDB
 -- Versão do PHP: 8.3.37
 
@@ -705,7 +705,139 @@ INSERT INTO `calendario` (`id`, `temporada_id`, `rodada`, `clube_casa_id`, `club
 (657, 5, 22, 11, 4, '2027-05-08 21:00:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
 (658, 5, 22, 10, 5, '2027-05-08 16:00:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
 (659, 5, 22, 9, 6, '2027-05-08 18:30:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
-(660, 5, 22, 8, 7, '2027-05-08 21:00:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA');
+(660, 5, 22, 8, 7, '2027-05-08 21:00:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(661, 6, 1, 1, 12, '2026-12-12 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(662, 6, 1, 2, 11, '2026-12-12 18:30:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(663, 6, 1, 3, 10, '2026-12-12 21:00:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(664, 6, 1, 4, 9, '2026-12-12 16:00:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(665, 6, 1, 5, 8, '2026-12-12 18:30:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(666, 6, 1, 6, 7, '2026-12-12 21:00:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(667, 6, 2, 11, 1, '2026-12-19 16:00:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(668, 6, 2, 10, 12, '2026-12-19 18:30:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(669, 6, 2, 9, 2, '2026-12-19 21:00:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(670, 6, 2, 8, 3, '2026-12-19 16:00:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(671, 6, 2, 7, 4, '2026-12-19 18:30:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(672, 6, 2, 6, 5, '2026-12-19 21:00:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(673, 6, 3, 1, 10, '2026-12-26 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(674, 6, 3, 11, 9, '2026-12-26 18:30:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(675, 6, 3, 12, 8, '2026-12-26 21:00:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(676, 6, 3, 2, 7, '2026-12-26 16:00:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(677, 6, 3, 3, 6, '2026-12-26 18:30:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(678, 6, 3, 4, 5, '2026-12-26 21:00:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(679, 6, 4, 9, 1, '2027-01-02 16:00:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(680, 6, 4, 8, 10, '2027-01-02 18:30:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(681, 6, 4, 7, 11, '2027-01-02 21:00:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(682, 6, 4, 6, 12, '2027-01-02 16:00:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(683, 6, 4, 5, 2, '2027-01-02 18:30:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(684, 6, 4, 4, 3, '2027-01-02 21:00:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(685, 6, 5, 1, 8, '2027-01-09 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(686, 6, 5, 9, 7, '2027-01-09 18:30:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(687, 6, 5, 10, 6, '2027-01-09 21:00:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(688, 6, 5, 11, 5, '2027-01-09 16:00:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(689, 6, 5, 12, 4, '2027-01-09 18:30:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(690, 6, 5, 2, 3, '2027-01-09 21:00:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(691, 6, 6, 7, 1, '2027-01-16 16:00:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(692, 6, 6, 6, 8, '2027-01-16 18:30:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(693, 6, 6, 5, 9, '2027-01-16 21:00:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(694, 6, 6, 4, 10, '2027-01-16 16:00:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(695, 6, 6, 3, 11, '2027-01-16 18:30:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(696, 6, 6, 2, 12, '2027-01-16 21:00:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(697, 6, 7, 1, 6, '2027-01-23 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(698, 6, 7, 7, 5, '2027-01-23 18:30:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(699, 6, 7, 8, 4, '2027-01-23 21:00:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(700, 6, 7, 9, 3, '2027-01-23 16:00:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(701, 6, 7, 10, 2, '2027-01-23 18:30:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(702, 6, 7, 11, 12, '2027-01-23 21:00:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(703, 6, 8, 5, 1, '2027-01-30 16:00:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(704, 6, 8, 4, 6, '2027-01-30 18:30:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(705, 6, 8, 3, 7, '2027-01-30 21:00:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(706, 6, 8, 2, 8, '2027-01-30 16:00:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(707, 6, 8, 12, 9, '2027-01-30 18:30:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(708, 6, 8, 11, 10, '2027-01-30 21:00:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(709, 6, 9, 1, 4, '2027-02-06 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(710, 6, 9, 5, 3, '2027-02-06 18:30:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(711, 6, 9, 6, 2, '2027-02-06 21:00:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(712, 6, 9, 7, 12, '2027-02-06 16:00:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(713, 6, 9, 8, 11, '2027-02-06 18:30:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(714, 6, 9, 9, 10, '2027-02-06 21:00:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(715, 6, 10, 3, 1, '2027-02-13 16:00:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(716, 6, 10, 2, 4, '2027-02-13 18:30:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(717, 6, 10, 12, 5, '2027-02-13 21:00:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(718, 6, 10, 11, 6, '2027-02-13 16:00:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(719, 6, 10, 10, 7, '2027-02-13 18:30:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(720, 6, 10, 9, 8, '2027-02-13 21:00:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(721, 6, 11, 1, 2, '2027-02-20 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(722, 6, 11, 3, 12, '2027-02-20 18:30:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(723, 6, 11, 4, 11, '2027-02-20 21:00:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(724, 6, 11, 5, 10, '2027-02-20 16:00:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(725, 6, 11, 6, 9, '2027-02-20 18:30:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(726, 6, 11, 7, 8, '2027-02-20 21:00:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(727, 6, 12, 12, 1, '2027-02-27 16:00:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(728, 6, 12, 11, 2, '2027-02-27 18:30:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(729, 6, 12, 10, 3, '2027-02-27 21:00:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(730, 6, 12, 9, 4, '2027-02-27 16:00:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(731, 6, 12, 8, 5, '2027-02-27 18:30:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(732, 6, 12, 7, 6, '2027-02-27 21:00:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(733, 6, 13, 1, 11, '2027-03-06 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(734, 6, 13, 12, 10, '2027-03-06 18:30:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(735, 6, 13, 2, 9, '2027-03-06 21:00:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(736, 6, 13, 3, 8, '2027-03-06 16:00:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(737, 6, 13, 4, 7, '2027-03-06 18:30:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(738, 6, 13, 5, 6, '2027-03-06 21:00:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(739, 6, 14, 10, 1, '2027-03-13 16:00:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(740, 6, 14, 9, 11, '2027-03-13 18:30:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(741, 6, 14, 8, 12, '2027-03-13 21:00:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(742, 6, 14, 7, 2, '2027-03-13 16:00:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(743, 6, 14, 6, 3, '2027-03-13 18:30:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(744, 6, 14, 5, 4, '2027-03-13 21:00:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(745, 6, 15, 1, 9, '2027-03-20 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(746, 6, 15, 10, 8, '2027-03-20 18:30:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(747, 6, 15, 11, 7, '2027-03-20 21:00:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(748, 6, 15, 12, 6, '2027-03-20 16:00:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(749, 6, 15, 2, 5, '2027-03-20 18:30:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(750, 6, 15, 3, 4, '2027-03-20 21:00:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(751, 6, 16, 8, 1, '2027-03-27 16:00:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(752, 6, 16, 7, 9, '2027-03-27 18:30:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(753, 6, 16, 6, 10, '2027-03-27 21:00:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(754, 6, 16, 5, 11, '2027-03-27 16:00:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(755, 6, 16, 4, 12, '2027-03-27 18:30:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(756, 6, 16, 3, 2, '2027-03-27 21:00:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(757, 6, 17, 1, 7, '2027-04-03 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(758, 6, 17, 8, 6, '2027-04-03 18:30:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(759, 6, 17, 9, 5, '2027-04-03 21:00:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(760, 6, 17, 10, 4, '2027-04-03 16:00:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(761, 6, 17, 11, 3, '2027-04-03 18:30:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(762, 6, 17, 12, 2, '2027-04-03 21:00:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(763, 6, 18, 6, 1, '2027-04-10 16:00:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(764, 6, 18, 5, 7, '2027-04-10 18:30:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(765, 6, 18, 4, 8, '2027-04-10 21:00:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(766, 6, 18, 3, 9, '2027-04-10 16:00:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(767, 6, 18, 2, 10, '2027-04-10 18:30:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(768, 6, 18, 12, 11, '2027-04-10 21:00:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(769, 6, 19, 1, 5, '2027-04-17 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(770, 6, 19, 6, 4, '2027-04-17 18:30:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(771, 6, 19, 7, 3, '2027-04-17 21:00:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(772, 6, 19, 8, 2, '2027-04-17 16:00:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(773, 6, 19, 9, 12, '2027-04-17 18:30:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(774, 6, 19, 10, 11, '2027-04-17 21:00:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(775, 6, 20, 4, 1, '2027-04-24 16:00:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(776, 6, 20, 3, 5, '2027-04-24 18:30:00', 'Estádio do Palmeiras', NULL, NULL, 'AGENDADA'),
+(777, 6, 20, 2, 6, '2027-04-24 21:00:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(778, 6, 20, 12, 7, '2027-04-24 16:00:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(779, 6, 20, 11, 8, '2027-04-24 18:30:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(780, 6, 20, 10, 9, '2027-04-24 21:00:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(781, 6, 21, 1, 3, '2027-05-01 16:00:00', 'Estádio do Flamengo', NULL, NULL, 'AGENDADA'),
+(782, 6, 21, 4, 2, '2027-05-01 18:30:00', 'Estádio do São Paulo', NULL, NULL, 'AGENDADA'),
+(783, 6, 21, 5, 12, '2027-05-01 21:00:00', 'Estádio do Santos', NULL, NULL, 'AGENDADA'),
+(784, 6, 21, 6, 11, '2027-05-01 16:00:00', 'Estádio do Vasco', NULL, NULL, 'AGENDADA'),
+(785, 6, 21, 7, 10, '2027-05-01 18:30:00', 'Estádio do Fluminense', NULL, NULL, 'AGENDADA'),
+(786, 6, 21, 8, 9, '2027-05-01 21:00:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA'),
+(787, 6, 22, 2, 1, '2027-05-08 16:00:00', 'Estádio do Corinthians', NULL, NULL, 'AGENDADA'),
+(788, 6, 22, 12, 3, '2027-05-08 18:30:00', 'Estádio do Atlético-MG', NULL, NULL, 'AGENDADA'),
+(789, 6, 22, 11, 4, '2027-05-08 21:00:00', 'Estádio do Cruzeiro', NULL, NULL, 'AGENDADA'),
+(790, 6, 22, 10, 5, '2027-05-08 16:00:00', 'Estádio do Internacional', NULL, NULL, 'AGENDADA'),
+(791, 6, 22, 9, 6, '2027-05-08 18:30:00', 'Estádio do Grêmio', NULL, NULL, 'AGENDADA'),
+(792, 6, 22, 8, 7, '2027-05-08 21:00:00', 'Estádio do Botafogo', NULL, NULL, 'AGENDADA');
 
 -- --------------------------------------------------------
 
@@ -733,7 +865,8 @@ INSERT INTO `carreiras` (`id`, `usuario_id`, `equipe_id`, `clube_id`, `nome_save
 (2, 2, 2, 9, 'Minha carreira', 1, 'ATIVA', '2026-12-07 18:19:14'),
 (3, 3, 3, 9, 'Minha carreira', 1, 'ATIVA', '2026-12-09 16:11:25'),
 (4, 4, 4, 9, 'Minha carreira', 1, 'ATIVA', '2026-12-09 19:23:15'),
-(5, 5, 5, 11, 'Minha carreira', 1, 'ATIVA', '2026-12-09 19:34:25');
+(5, 5, 5, 11, 'Minha carreira', 1, 'ATIVA', '2026-12-09 19:34:25'),
+(6, 6, 6, 10, 'Minha carreira', 1, 'ATIVA', '2026-12-09 19:43:06');
 
 -- --------------------------------------------------------
 
@@ -807,7 +940,8 @@ INSERT INTO `copas` (`id`, `temporada_id`, `status`, `campeao_id`) VALUES
 (2, 2, 'EM_ANDAMENTO', NULL),
 (3, 3, 'EM_ANDAMENTO', NULL),
 (4, 4, 'EM_ANDAMENTO', NULL),
-(5, 5, 'EM_ANDAMENTO', NULL);
+(5, 5, 'EM_ANDAMENTO', NULL),
+(6, 6, 'EM_ANDAMENTO', NULL);
 
 -- --------------------------------------------------------
 
@@ -859,7 +993,11 @@ INSERT INTO `copa_confrontos` (`id`, `copa_id`, `fase`, `jogo`, `clube_casa_id`,
 (22, 5, 'QUARTAS', 1, 6, 9, NULL, NULL, NULL, NULL, NULL, 'AGENDADO'),
 (23, 5, 'QUARTAS', 2, 1, 7, NULL, NULL, NULL, NULL, NULL, 'AGENDADO'),
 (24, 5, 'QUARTAS', 3, 3, 11, NULL, NULL, NULL, NULL, NULL, 'AGENDADO'),
-(25, 5, 'QUARTAS', 4, 2, 4, NULL, NULL, NULL, NULL, NULL, 'AGENDADO');
+(25, 5, 'QUARTAS', 4, 2, 4, NULL, NULL, NULL, NULL, NULL, 'AGENDADO'),
+(26, 6, 'QUARTAS', 1, 11, 4, NULL, NULL, NULL, NULL, NULL, 'AGENDADO'),
+(27, 6, 'QUARTAS', 2, 8, 3, NULL, NULL, NULL, NULL, NULL, 'AGENDADO'),
+(28, 6, 'QUARTAS', 3, 1, 7, NULL, NULL, NULL, NULL, NULL, 'AGENDADO'),
+(29, 6, 'QUARTAS', 4, 2, 10, NULL, NULL, NULL, NULL, NULL, 'AGENDADO');
 
 -- --------------------------------------------------------
 
@@ -917,7 +1055,15 @@ INSERT INTO `copa_participantes` (`id`, `copa_id`, `clube_id`) VALUES
 (33, 5, 6),
 (36, 5, 7),
 (34, 5, 9),
-(38, 5, 11);
+(38, 5, 11),
+(45, 6, 1),
+(47, 6, 2),
+(44, 6, 3),
+(42, 6, 4),
+(46, 6, 7),
+(43, 6, 8),
+(48, 6, 10),
+(41, 6, 11);
 
 -- --------------------------------------------------------
 
@@ -1085,7 +1231,37 @@ INSERT INTO `elenco` (`id`, `equipe_id`, `jogador_id`, `preco_compra`, `contrata
 (205, 5, 750, 7.00, '2026-12-09 19:34:25', 1),
 (206, 5, 118, 8.40, '2026-12-09 19:34:25', 1),
 (207, 5, 126, 8.30, '2026-12-09 19:34:25', 1),
-(208, 5, 747, 7.00, '2026-12-09 19:34:25', 1);
+(208, 5, 747, 7.00, '2026-12-09 19:34:25', 1),
+(240, 6, 117, 8.80, '2026-12-09 19:43:06', 1),
+(241, 6, 733, 7.00, '2026-12-09 19:43:06', 1),
+(242, 6, 113, 8.40, '2026-12-09 19:43:06', 1),
+(243, 6, 729, 7.00, '2026-12-09 19:43:06', 1),
+(244, 6, 110, 7.50, '2026-12-09 19:43:06', 1),
+(245, 6, 735, 7.00, '2026-12-09 19:43:06', 1),
+(246, 6, 736, 7.00, '2026-12-09 19:43:06', 1),
+(247, 6, 723, 7.00, '2026-12-09 19:43:06', 1),
+(248, 6, 114, 8.10, '2026-12-09 19:43:06', 1),
+(249, 6, 116, 8.20, '2026-12-09 19:43:06', 1),
+(250, 6, 728, 7.00, '2026-12-09 19:43:06', 1),
+(251, 6, 717, 7.00, '2026-12-09 19:43:06', 1),
+(252, 6, 720, 7.00, '2026-12-09 19:43:06', 1),
+(253, 6, 112, 8.20, '2026-12-09 19:43:06', 1),
+(254, 6, 719, 7.00, '2026-12-09 19:43:06', 1),
+(255, 6, 722, 7.00, '2026-12-09 19:43:06', 1),
+(256, 6, 732, 7.00, '2026-12-09 19:43:06', 1),
+(257, 6, 718, 7.00, '2026-12-09 19:43:06', 1),
+(258, 6, 716, 7.00, '2026-12-09 19:43:06', 1),
+(259, 6, 734, 7.00, '2026-12-09 19:43:06', 1),
+(260, 6, 724, 7.00, '2026-12-09 19:43:06', 1),
+(261, 6, 2, 7.80, '2026-12-09 19:43:06', 1),
+(262, 6, 730, 7.00, '2026-12-09 19:43:06', 1),
+(263, 6, 727, 7.00, '2026-12-09 19:43:06', 1),
+(264, 6, 725, 7.00, '2026-12-09 19:43:06', 1),
+(265, 6, 726, 7.00, '2026-12-09 19:43:06', 1),
+(266, 6, 109, 8.60, '2026-12-09 19:43:06', 1),
+(267, 6, 259, 7.80, '2026-12-09 19:43:06', 1),
+(268, 6, 721, 7.00, '2026-12-09 19:43:06', 1),
+(269, 6, 731, 7.00, '2026-12-09 19:43:06', 1);
 
 -- --------------------------------------------------------
 
@@ -1112,7 +1288,8 @@ INSERT INTO `equipes` (`id`, `usuario_id`, `clube_id`, `nome`, `modo`, `saldo`, 
 (2, 2, 9, 'Grêmio', 'CARREIRA', 100.00, '2026-12-07 18:19:14'),
 (3, 3, 9, 'Grêmio', 'CARREIRA', 63.80, '2026-12-09 16:11:25'),
 (4, 4, 9, 'Grêmio', 'CARREIRA', 100.00, '2026-12-09 19:23:15'),
-(5, 5, 11, 'Cruzeiro', 'CARREIRA', 100.00, '2026-12-09 19:34:25');
+(5, 5, 11, 'Cruzeiro', 'CARREIRA', 100.00, '2026-12-09 19:34:25'),
+(6, 6, 10, 'Internacional', 'CARREIRA', 100.00, '2026-12-09 19:43:06');
 
 -- --------------------------------------------------------
 
@@ -1908,7 +2085,8 @@ INSERT INTO `temporadas` (`id`, `carreira_id`, `numero`, `ano`, `status`) VALUES
 (2, 2, 1, 2026, 'EM_ANDAMENTO'),
 (3, 3, 1, 2026, 'EM_ANDAMENTO'),
 (4, 4, 1, 2026, 'EM_ANDAMENTO'),
-(5, 5, 1, 2026, 'EM_ANDAMENTO');
+(5, 5, 1, 2026, 'EM_ANDAMENTO'),
+(6, 6, 1, 2026, 'EM_ANDAMENTO');
 
 -- --------------------------------------------------------
 
@@ -1933,7 +2111,8 @@ INSERT INTO `usuarios` (`id`, `nome`, `email`, `senha_hash`, `criado_em`) VALUES
 (2, 'lucas', 'lucasmatheusmatos03@gmail.com', '$2y$10$DSZt4VSgHlt/Cq28jOw93O.aV8USBxINOEdCbv/g9a0OHpVVMRera', '2026-12-07 18:19:07'),
 (3, 'Gabriel Sandes', 's@s.com', '$2y$10$G6Ka1YD1oTaOhuMKAmuiAOKrBGV4cQz8GzEFitQbUkhx3GGUBhwJm', '2026-12-09 16:10:55'),
 (4, '1', '1@1.com', '$2y$10$7nPlXXgvs.uo3HvD.sCX.uXDjhjNgThpFjBErZSJNXUl65JGenizu', '2026-12-09 19:23:10'),
-(5, '2', '2@2.com', '$2y$10$i7CbtFvT7tk.6m9p1PLWiuybJ5eweBFvdW4uB2.aOBOZ4WmftDDPm', '2026-12-09 19:34:21');
+(5, '2', '2@2.com', '$2y$10$i7CbtFvT7tk.6m9p1PLWiuybJ5eweBFvdW4uB2.aOBOZ4WmftDDPm', '2026-12-09 19:34:21'),
+(6, '3', '3@3.com', '$2y$10$DLSX0We3Wxnmp0qSmNNrHOpWDRhdsm/QPIV.VXWBXjPq1rSW2qUyS', '2026-12-09 19:43:01');
 
 --
 -- Índices para tabelas despejadas
@@ -2152,13 +2331,13 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de tabela `calendario`
 --
 ALTER TABLE `calendario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=661;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=793;
 
 --
 -- AUTO_INCREMENT de tabela `carreiras`
 --
 ALTER TABLE `carreiras`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de tabela `classificacao`
@@ -2176,31 +2355,31 @@ ALTER TABLE `clubes`
 -- AUTO_INCREMENT de tabela `copas`
 --
 ALTER TABLE `copas`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de tabela `copa_confrontos`
 --
 ALTER TABLE `copa_confrontos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT de tabela `copa_participantes`
 --
 ALTER TABLE `copa_participantes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
 
 --
 -- AUTO_INCREMENT de tabela `elenco`
 --
 ALTER TABLE `elenco`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=240;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=271;
 
 --
 -- AUTO_INCREMENT de tabela `equipes`
 --
 ALTER TABLE `equipes`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de tabela `escalacao_jogadores`
@@ -2290,13 +2469,13 @@ ALTER TABLE `salas_online_jogadores`
 -- AUTO_INCREMENT de tabela `temporadas`
 --
 ALTER TABLE `temporadas`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de tabela `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Restrições para tabelas despejadas
