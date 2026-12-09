@@ -1,1 +1,0 @@
-todos nos somos gays 
