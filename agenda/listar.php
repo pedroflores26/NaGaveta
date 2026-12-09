@@ -46,8 +46,10 @@ $stmt = $pdo->prepare("
         ca.status,
         casa.id AS clube_casa_id,
         casa.nome AS clube_casa,
+        casa.sigla AS sigla_casa,
         fora.id AS clube_fora_id,
-        fora.nome AS clube_fora
+        fora.nome AS clube_fora,
+        fora.sigla AS sigla_fora
     FROM calendario ca
     INNER JOIN clubes casa
         ON casa.id = ca.clube_casa_id

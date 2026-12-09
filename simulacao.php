@@ -8,9 +8,9 @@
 let P=[],R=1,C;
 function draw(){const L=P.filter(p=>p.rodada===R),f=L.filter(p=>p.status==='FINALIZADA').length;
  $('#h').textContent='Simulação da Rodada '+R;$('#cnt').textContent=`${f} de ${L.length} simulados`;
- $('#l').innerHTML=L.map(p=>`<div class="match"><b>${esc(p.clube_casa)}</b><span class="sc">${p.gols_casa??'-'} x ${p.gols_fora??'-'}</span><b>${esc(p.clube_fora)}</b>${p.status==='FINALIZADA'?'<span></span>':`<button class="btn d s" data-id="${p.id}">Sortear placar</button>`}</div>`).join('')}
+ $('#l').innerHTML=L.map(p=>`<div class="match"><span class="cell">${crest(p.sigla_casa,24)}<b>${esc(p.clube_casa)}</b></span><span class="sc">${p.gols_casa??'-'} x ${p.gols_fora??'-'}</span><span class="cell" style="justify-content:flex-end"><b>${esc(p.clube_fora)}</b>${crest(p.sigla_fora,24)}</span>${p.status==='FINALIZADA'?'<span></span>':`<button class="btn d s" data-id="${p.id}">Sortear placar</button>`}</div>`).join('')}
 async function rank(){const r=await api('ranking.php',{query:{temporada_id:C.temporada_id}});
- $('#t').innerHTML=r.ranking.map(t=>`<tr><td>${esc(t.sigla||t.clube)}</td><td class="n">${t.jogos}</td><td class="n">${t.saldo_gols}</td><td class="n hl">${t.pontos}</td></tr>`).join('')}
+ $('#t').innerHTML=r.ranking.map(t=>`<tr><td><span class="cell">${crest(t.sigla,20)}${esc(t.sigla||t.clube)}</span></td><td class="n">${t.jogos}</td><td class="n">${t.saldo_gols}</td><td class="n hl">${t.pontos}</td></tr>`).join('')}
 async function sim(id){const d=await api('agenda/simular.php',{method:'POST',body:{id:+id}}).catch(e=>alert(e.message));
  if(d){Object.assign(P.find(p=>p.id==id),d.partida)}}
 (async()=>{await header();C=await carreira();if(!C||!C.temporada_id)return;

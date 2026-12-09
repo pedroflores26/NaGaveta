@@ -23,12 +23,16 @@ try {
     $slots = slotsDaFormacao($f);
 
     $mapa = [];
+    $nums = [];
     foreach ($lista as $it) {
         $slot = (string) ($it['posicao_campo'] ?? '');
         $jid = filter_var($it['jogador_id'] ?? null, FILTER_VALIDATE_INT);
         if (!$jid || $jid <= 0 || isset($mapa[$slot])) { $pdo->rollBack(); erro('Escalação inválida.'); }
         $mapa[$slot] = $jid;
+        $n = filter_var($it['numero_camisa'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 99]]);
+        if ($n !== false && $n !== null) $nums[$slot] = $n;
     }
+    if (count($nums) !== count(array_unique($nums))) { $pdo->rollBack(); erro('Há números de camisa repetidos na escalação.'); }
     $chaves = array_keys($mapa); sort($chaves); $esperado = $slots; sort($esperado);
     if ($chaves !== $esperado) { $pdo->rollBack(); erro('A escalação deve preencher exatamente as ' . count($slots) . ' posições da formação.'); }
     if (count(array_unique($mapa)) !== count($mapa)) { $pdo->rollBack(); erro('Jogador repetido na escalação.'); }
@@ -50,7 +54,7 @@ try {
     $pdo->prepare("INSERT INTO escalacoes (equipe_id, rodada_id, formacao_id, modo) VALUES (?, NULL, ?, 'CARREIRA')")->execute([$equipeId, $formacaoId]);
     $eid = (int) $pdo->lastInsertId();
     $ins = $pdo->prepare("INSERT INTO escalacao_jogadores (escalacao_id, jogador_id, posicao_campo, numero_camisa) VALUES (?, ?, ?, ?)");
-    foreach ($slots as $i => $slot) $ins->execute([$eid, $mapa[$slot], $slot, $i + 1]);
+    foreach ($slots as $i => $slot) $ins->execute([$eid, $mapa[$slot], $slot, $nums[$slot] ?? ($i + 1)]);
     $pdo->commit();
 } catch (Throwable $e) {
     if ($pdo->inTransaction()) $pdo->rollBack();
