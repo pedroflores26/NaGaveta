@@ -1,345 +1,116 @@
 
 <?php
 require __DIR__ . '/inc/layout.php';
-topo('Modo de jogo');
+topo('Modo Carreira');
 ?>
 
-<h2 style="text-align:center;margin:20px 0 30px">
-    ESCOLHA UM MODO DE JOGO
-</h2>
+<style>
+body { background:#070b10; }
+main { padding:0 !important; max-width:none !important; }
 
-<div class="grid g2" style="max-width:800px;margin:auto">
-
-    <div class="mode">
-        <div style="font-size:60px">⚽</div>
-        <h3>Modo Online</h3>
-
-        <p class="mut">
-            Monte o seu elenco, gerencie o seu time e dispute
-            partidas contra outros jogadores.
-        </p>
-
-        <button class="btn" id="on" type="button">
-            Acessar
-        </button>
-    </div>
-
-    <div class="mode">
-        <div style="font-size:60px">🏆</div>
-        <h3>Modo Carreira</h3>
-
-        <p class="mut">
-            Assuma um clube, dispute o Brasileirão e a Copa do Brasil.
-        </p>
-
-        <a class="btn" href="carreira.php" style="display:inline-block">
-            Acessar
-        </a>
-    </div>
-
-</div>
-
-<div id="painelOnline"
-     style="display:none;max-width:650px;margin:30px auto;padding:20px;
-     background:#fff;border-radius:12px;">
-
-    <h2 style="text-align:center">MODO ONLINE</h2>
-
-    <div style="margin:20px 0;text-align:center">
-        <button class="btn" id="criarSala" type="button">
-            Criar sala
-        </button>
-    </div>
-
-    <hr>
-
-    <h3>Entrar em uma sala</h3>
-
-    <input
-        type="text"
-        id="codigoSala"
-        maxlength="12"
-        placeholder="Digite o código do convite"
-        style="width:100%;padding:12px;margin:10px 0;"
-    >
-
-    <button class="btn" id="entrarSala" type="button">
-        Entrar na sala
-    </button>
-
-    <div id="resultadoSala" style="display:none;margin-top:25px">
-
-        <hr>
-
-        <h3 style="text-align:center">SALA DE ESPERA</h3>
-
-        <p>Código da sala:</p>
-
-        <div style="display:flex;gap:8px;align-items:center">
-            <input id="codigoGerado" readonly
-                   style="flex:1;padding:12px;font-weight:bold;">
-            <button class="btn" id="copiarCodigo" type="button">
-                Copiar
-            </button>
-        </div>
-
-        <p style="margin-top:15px">Link do convite:</p>
-
-        <input id="linkConvite" readonly
-               style="width:100%;padding:12px;">
-
-        <button class="btn" id="copiarLink" type="button"
-                style="margin-top:8px">
-            Copiar convite
-        </button>
-
-        <h3 style="margin-top:25px">Jogadores</h3>
-
-        <div id="listaJogadores"></div>
-
-        <p id="statusSala" class="mut">
-            Aguardando outro jogador...
-        </p>
-
-        <button class="btn" id="iniciarPartida"
-                type="button" style="display:none">
-            Iniciar partida
-        </button>
-
-    </div>
-
-</div>
-
-<p class="msg" id="mm" style="text-align:center"></p>
-
-<script>
-header();
-
-const painel = document.getElementById('painelOnline');
-const mensagem = document.getElementById('mm');
-
-let salaAtual = null;
-let souCriador = false;
-let atualizacaoSala = null;
-
-async function requisicao(url, metodo = 'GET', dados = null) {
-    const opcoes = {
-        method: metodo,
-        credentials: 'same-origin',
-        headers: {}
-    };
-
-    if (dados !== null) {
-        opcoes.headers['Content-Type'] = 'application/json';
-        opcoes.body = JSON.stringify(dados);
-    }
-
-    const resposta = await fetch(url, opcoes);
-
-    let resultado;
-
-    try {
-        resultado = await resposta.json();
-    } catch (e) {
-        throw new Error('O servidor retornou uma resposta inválida.');
-    }
-
-    if (!resposta.ok || resultado.sucesso === false) {
-        throw new Error(resultado.erro || 'Não foi possível realizar a operação.');
-    }
-
-    return resultado;
+.ng-career-screen {
+ min-height:calc(100vh - 66px);
+ display:flex;
+ align-items:center;
+ padding:70px 8%;
+ background:
+ linear-gradient(90deg,#03070cf5 0%,#03070ccc 45%,#03070c44),
+ url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2200&q=90')
+ center/cover no-repeat;
 }
-
-function mostrarErro(erro) {
-    mensagem.textContent = erro.message;
-    mensagem.style.color = 'red';
+.ng-content { max-width:680px; }
+.ng-kicker {
+ color:#a3e635;
+ font-weight:900;
+ letter-spacing:4px;
+ text-transform:uppercase;
+ margin-bottom:22px;
 }
-
-function mostrarMensagem(texto) {
-    mensagem.textContent = texto;
-    mensagem.style.color = 'green';
+.ng-title {
+ color:white;
+ font-size:clamp(48px,8vw,100px);
+ line-height:.9;
+ font-weight:1000;
+ text-transform:uppercase;
+ letter-spacing:-4px;
 }
-
-// Abre o painel online.
-document.getElementById('on').addEventListener('click', function () {
-    document.getElementById('painelOnline').style.display = 'block';
-
-    document.getElementById('mm').textContent = '';
-
-    document.getElementById('painelOnline').scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-    });
-});
-
-// Cria uma sala.
-document.getElementById('criarSala').onclick = async () => {
-    try {
-        mensagem.textContent = 'Criando sala...';
-
-        const dados = await requisicao('criar_sala.php', 'POST', {});
-
-        salaAtual = dados.sala.id;
-        souCriador = true;
-
-        abrirSala(dados.sala);
-
-        mostrarMensagem('Sala criada com sucesso!');
-
-    } catch (erro) {
-        mostrarErro(erro);
-    }
-};
-
-// Entra em uma sala pelo código.
-document.getElementById('entrarSala').onclick = async () => {
-    try {
-        const codigo = document.getElementById('codigoSala')
-            .value.trim().toUpperCase();
-
-        if (!codigo) {
-            throw new Error('Digite o código da sala.');
-        }
-
-        mensagem.textContent = 'Entrando na sala...';
-
-        const dados = await requisicao('entrar_sala.php', 'POST', {
-            codigo: codigo
-        });
-
-        salaAtual = dados.sala.id;
-        souCriador = false;
-
-        abrirSala(dados.sala);
-
-        mostrarMensagem('Você entrou na sala!');
-
-    } catch (erro) {
-        mostrarErro(erro);
-    }
-};
-
-// Mostra os dados da sala.
-function abrirSala(sala) {
-    document.getElementById('resultadoSala').style.display = 'block';
-
-    document.getElementById('codigoGerado').value = sala.codigo;
-
-    const link = new URL(window.location.href);
-    link.searchParams.set('sala', sala.codigo);
-
-    document.getElementById('linkConvite').value = link.href;
-
-    consultarSala();
-
-    if (atualizacaoSala) {
-        clearInterval(atualizacaoSala);
-    }
-
-    atualizacaoSala = setInterval(consultarSala, 3000);
+.ng-title span { color:#a3e635; }
+.ng-description {
+ color:#c2c9d3;
+ line-height:1.8;
+ margin:25px 0;
+ max-width:510px;
 }
-
-// Copia o código.
-document.getElementById('copiarCodigo').onclick = async () => {
-    await navigator.clipboard.writeText(
-        document.getElementById('codigoGerado').value
-    );
-
-    mostrarMensagem('Código copiado!');
-};
-
-// Copia o convite.
-document.getElementById('copiarLink').onclick = async () => {
-    await navigator.clipboard.writeText(
-        document.getElementById('linkConvite').value
-    );
-
-    mostrarMensagem('Link copiado!');
-};
-
-// Atualiza os participantes.
-async function consultarSala() {
-    if (!salaAtual) return;
-
-    try {
-        const dados = await requisicao(
-            'consultar_sala.php?sala_id=' + encodeURIComponent(salaAtual)
-        );
-
-        const sala = dados.sala;
-
-        const lista = document.getElementById('listaJogadores');
-        lista.innerHTML = '';
-
-        sala.jogadores.forEach((jogador, indice) => {
-            const item = document.createElement('p');
-
-            item.textContent =
-                (indice + 1) + '. ' + jogador.nome;
-
-            lista.appendChild(item);
-        });
-
-        const status = document.getElementById('statusSala');
-        const botaoIniciar = document.getElementById('iniciarPartida');
-
-        if (sala.status === 'iniciada') {
-            status.textContent = 'A partida foi iniciada!';
-            botaoIniciar.style.display = 'none';
-
-            clearInterval(atualizacaoSala);
-            return;
-        }
-
-        if (sala.total_jogadores === 2) {
-            status.textContent = 'Os dois jogadores estão na sala!';
-
-            botaoIniciar.style.display =
-                sala.sou_criador ? 'inline-block' : 'none';
-
-        } else {
-            status.textContent = 'Aguardando o segundo jogador...';
-            botaoIniciar.style.display = 'none';
-        }
-
-    } catch (erro) {
-        mostrarErro(erro);
-    }
+.ng-feature {
+ display:flex;
+ flex-wrap:wrap;
+ gap:20px;
+ color:white;
+ font-size:12px;
+ margin-bottom:32px;
 }
-
-// Inicia a partida.
-document.getElementById('iniciarPartida').onclick = async () => {
-    try {
-        const dados = await requisicao(
-            'iniciar_partida.php',
-            'POST',
-            { sala_id: salaAtual }
-        );
-
-        mostrarMensagem(dados.mensagem);
-
-        consultarSala();
-
-    } catch (erro) {
-        mostrarErro(erro);
-    }
-};
-
-// Se a página foi aberta com um convite, preenche o código.
-const parametros = new URLSearchParams(window.location.search);
-const convite = parametros.get('sala');
-
-if (convite) {
-    painel.style.display = 'block';
-    document.getElementById('codigoSala').value =
-        convite.toUpperCase();
-
-    painel.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-    });
+.ng-start {
+ display:inline-flex;
+ align-items:center;
+ gap:18px;
+ padding:22px 30px;
+ background:#a3e635;
+ color:#101608;
+ text-decoration:none;
+ font-weight:1000;
+ border-radius:5px;
+ transition:.25s;
 }
-</script>
+.ng-start:hover {
+ transform:translateY(-4px);
+ background:#c1ff69;
+}
+.ng-bottom {
+ position:absolute;
+ right:30px;
+ bottom:25px;
+ color:#ffffff75;
+ font-size:10px;
+ letter-spacing:3px;
+}
+@media(max-width:700px) {
+ .ng-career-screen {
+  min-height:calc(100vh - 60px);
+  padding:60px 24px 90px;
+  background-position:58% center;
+ }
+ .ng-title { font-size:clamp(48px,14vw,76px); }
+ .ng-feature { gap:12px; }
+ .ng-start { width:100%; justify-content:center; }
+ .ng-bottom { left:24px; right:auto; }
+}
+</style>
+
+<section class="ng-career-screen">
+ <div class="ng-content">
+  <div class="ng-kicker">Sua história começa agora</div>
+
+  <h1 class="ng-title">
+   O jogo é <span>seu.</span>
+  </h1>
+
+  <p class="ng-description">
+   Entre em campo, assuma o comando de um clube e construa sua trajetória.
+   <strong>Monte seu elenco, tome decisões e conquiste seu lugar na história do futebol.</strong>
+  </p>
+
+  <div class="ng-feature">
+   <span>● Monte seu elenco</span>
+   <span>● Dispute campeonatos</span>
+   <span>● Faça história</span>
+  </div>
+
+  <a class="ng-start" href="carreira.php">
+   COMEÇAR MODO CARREIRA <span>→</span>
+  </a>
+ </div>
+
+ <div class="ng-bottom">NA GAVETA · MODO CARREIRA</div>
+</section>
 
 <?php rodape(); ?>
