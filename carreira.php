@@ -11,6 +11,8 @@
    <div class="stat"><small>Força do XI</small><b class="hl" id="ov">—</b></div>
    <div class="stat"><small>Escalados</small><b id="qt">—</b></div>
    <div class="stat"><small>Saldo</small><b id="sd">—</b></div>
+   <div class="stat"><small>Forma</small><b id="fb">—</b></div>
+   <div class="stat"><small>Química</small><b id="qm">—</b></div>
   </div>
  </div>
 
@@ -43,6 +45,21 @@
   <div class="scroll"><table><thead><tr><th>Camisa</th><th>Nome</th><th>Posição</th><th class="n">Força</th><th class="n">Nº</th><th></th></tr></thead><tbody id="el"></tbody></table></div>
  </div>
 
+ <div class="card" style="margin-top:16px">
+ <div class="row sp" style="flex-wrap:wrap;gap:10px"><h3>Agenda</h3>
+  <div class="row"><div class="tabs" id="ag-v" style="margin:0"><span class="tab on" data-v="dia">Dia</span><span class="tab" data-v="semana">Semana</span></div>
+   <button class="btn d s" id="ag-p">◀</button><b id="ag-t"></b><button class="btn d s" id="ag-n">▶</button><button class="btn d s" id="ag-h">Hoje</button></div>
+  <button class="btn y s" id="ag-novo">+ Nova partida</button></div>
+ <div id="ag-l" style="margin-top:10px"></div>
+</div>
+<dialog id="adlg" style="background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;min-width:320px;max-width:380px;width:92%"><h3 id="ag-dt">Nova partida</h3>
+ <label>Rodada</label><input id="ag-r" type="number" min="1" value="1">
+ <label>Mandante</label><select id="ag-c"></select>
+ <label>Visitante</label><select id="ag-f"></select>
+ <label>Data e hora</label><input id="ag-d" type="datetime-local">
+ <label>Local</label><input id="ag-loc" maxlength="150">
+ <p class="msg" id="ag-m"></p>
+ <div class="row"><button class="btn y s" id="ag-s">Salvar</button><button class="btn d s" onclick="adlg.close()">Cancelar</button></div></dialog>
  <div class="grid" style="grid-template-columns:1.2fr 1fr;margin-top:16px">
   <div class="card"><h3>Classificação</h3><table><thead><tr><th>#</th><th>Time</th><th class="n">Pts</th><th class="n">SG</th></tr></thead><tbody id="cl"></tbody></table><br><a class="btn y s" href="classificacao.php">Ver tabela</a></div>
   <div class="card"><h3>Próxima rodada</h3><div id="rd" class="mut" style="margin:10px 0">—</div><a class="btn" href="partidas.php">Ver partidas</a></div>
@@ -51,6 +68,22 @@
 
 <dialog id="dlg" style="background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;min-width:320px;max-width:380px;width:92%"><h3 id="dt"></h3><div id="dl"></div><br><button class="btn d s" onclick="dlg.close()">Fechar</button></dialog>
 
+<style>
+/* FASE 1 */
+.fm{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+.fm i{width:10px;height:10px;border-radius:50%;display:block}
+.fV{background:#22c55e}.fE{background:#94a3b8}.fD{background:#ef4444}
+.carta{width:190px;margin:0 auto 14px;padding:12px 14px 16px;border-radius:14px 14px 40px 40px;color:#1a1306;text-align:center;box-shadow:0 6px 18px #0008}
+.carta.ouro{background:linear-gradient(160deg,#f7e08a,#d4a63a 55%,#a97c1e)}
+.carta.prata{background:linear-gradient(160deg,#f1f5f9,#b6c0cc 55%,#8794a3)}
+.carta.bronze{background:linear-gradient(160deg,#e8b48a,#b87333 55%,#8a5424)}
+.carta .ct{display:flex;align-items:flex-start;justify-content:space-between}
+.carta .ct>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.carta .cov{font-size:34px;font-weight:900;line-height:1}
+.carta small{font-size:12px;font-weight:800}
+.carta .cnm{font-weight:900;text-transform:uppercase;font-size:15px;border-bottom:1px solid #0004;padding-bottom:6px;margin:4px 0 8px}
+.carta .st{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:13px;text-align:left}
+</style>
 <script>
 let ELENCO=[],FORM=[],F=null,LINE={},SLOT=null,KIT=null,NUM={},UID=0,SIGLA={},CUR=null;
 const tipo=s=>s.replace(/\d+/g,''), last=n=>{const p=n.trim().split(/\s+/);return p[p.length-1]};
@@ -137,6 +170,66 @@ $('#q').oninput=tabela;
 $('#el').onclick=async e=>{const id=e.target.dataset.id;if(!id||!confirm('Remover jogador do elenco?'))return;
  try{await api('elenco/dispensar.php',{method:'POST',body:{equipe_id:C.equipe_id,jogador_id:+id}});ELENCO=ELENCO.filter(j=>j.jogador_id!=id);autoFill();refreshAll();await header()}catch(x){alert(x.message)}};
 
+ /* AGENDA */
+let AG=[],AV='dia',AD=new Date(),AE=null,CL=[];
+const p2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const agIni=()=>{const x=new Date(AD);x.setHours(0,0,0,0);if(AV==='semana')x.setDate(x.getDate()-x.getDay());return x};
+function agDraw(){const a=agIni(),b=new Date(a);if(AV==='semana')b.setDate(b.getDate()+6);const A=ymd(a),B=ymd(b),f=d=>d.toLocaleDateString('pt-BR');
+ $('#ag-t').textContent=AV==='dia'?a.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):f(a)+' – '+f(b);
+ $$('#ag-v .tab').forEach(t=>t.classList.toggle('on',t.dataset.v===AV));
+ const L=AG.filter(p=>{const d=p.data_hora.slice(0,10);return d>=A&&d<=B}).sort((x,y)=>x.data_hora.localeCompare(y.data_hora));
+ $('#ag-l').innerHTML=L.map(p=>{const eu=p.clube_casa_id===C.clube_id||p.clube_fora_id===C.clube_id,ok=p.status==='AGENDADA';
+  return `<div class="match" style="grid-template-columns:90px 1fr auto 1fr auto${eu?';background:#16301a':''}"><span class="mut">${p.data_hora.slice(8,10)}/${p.data_hora.slice(5,7)} ${p.data_hora.slice(11,16)}</span>
+  <span class="cell">${crest(SIGLA[p.clube_casa_id]||'',24)}<b>${esc(p.clube_casa)}</b></span><span class="sc">${p.gols_casa??'-'} x ${p.gols_fora??'-'}</span>
+  <span class="cell" style="justify-content:flex-end"><b>${esc(p.clube_fora)}</b>${crest(SIGLA[p.clube_fora_id]||'',24)}</span>
+  <span class="row">${ok?`<button class="btn d s" data-e="${p.id}">Editar</button><button class="btn d s" data-x="${p.id}">Excluir</button>`:'<span class="mut">Encerrada</span>'}</span></div>`}).join('')||'<p class="mut">Nenhuma partida neste período.</p>'}
+async function agLoad(){AG=(await api('agenda/listar.php',{query:{temporada_id:C.temporada_id}})).partidas;agDraw()}
+async function agInit(partidas){AG=partidas;const n=AG.find(p=>p.status!=='FINALIZADA');if(n)AD=new Date(n.data_hora.replace(' ','T'));
+ CL=(await api('clubes/listar.php')).clubes;const o=CL.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('');$('#ag-c').innerHTML=o;$('#ag-f').innerHTML=o;agDraw()}
+function agAbrir(p){AE=p?p.id:null;$('#ag-dt').textContent=p?'Editar partida':'Nova partida';$('#ag-m').textContent='';
+ $('#ag-r').value=p?p.rodada:1;$('#ag-c').value=p?p.clube_casa_id:C.clube_id;$('#ag-f').value=p?p.clube_fora_id:(CL.find(c=>c.id!==C.clube_id)||{}).id;
+ $('#ag-d').value=p?p.data_hora.slice(0,16).replace(' ','T'):ymd(AD)+'T16:00';$('#ag-loc').value=p?(p.local_partida||''):'';adlg.showModal()}
+$('#ag-novo').onclick=()=>agAbrir(null);
+$('#ag-v').onclick=e=>{if(e.target.dataset.v){AV=e.target.dataset.v;agDraw()}};
+const agMove=d=>{AD.setDate(AD.getDate()+d*(AV==='semana'?7:1));agDraw()};
+$('#ag-p').onclick=()=>agMove(-1);$('#ag-n').onclick=()=>agMove(1);$('#ag-h').onclick=()=>{AD=new Date();agDraw()};
+$('#ag-l').onclick=async e=>{const t=e.target;
+ if(t.dataset.e)return agAbrir(AG.find(p=>p.id==t.dataset.e));
+ if(t.dataset.x&&confirm('Excluir esta partida?')){try{await api('agenda/excluir.php',{method:'DELETE',body:{id:+t.dataset.x}});await agLoad()}catch(x){alert(x.message)}}};
+$('#ag-s').onclick=async()=>{const body={temporada_id:C.temporada_id,rodada:+$('#ag-r').value,clube_casa_id:+$('#ag-c').value,clube_fora_id:+$('#ag-f').value,data_hora:$('#ag-d').value,local_partida:$('#ag-loc').value};
+ try{if(AE){body.id=AE;await api('agenda/atualizar.php',{method:'PUT',body})}else await api('agenda/criar.php',{method:'POST',body});
+  AD=new Date(body.data_hora);adlg.close();await agLoad()}catch(x){$('#ag-m').textContent=x.message}};
+
+/* ===== FASE 1: forma, carta, química ===== */
+let FORMA={},NOTAS={};
+const fmTxt={V:'Vitória',E:'Empate',D:'Derrota'};
+function fmCalc(P){const f={};
+ P.filter(p=>p.status==='FINALIZADA'&&p.gols_casa!=null&&p.gols_fora!=null).sort((a,b)=>a.rodada-b.rodada||a.data_hora.localeCompare(b.data_hora)).forEach(p=>{
+  [[p.clube_casa_id,p.gols_casa,p.gols_fora],[p.clube_fora_id,p.gols_fora,p.gols_casa]].forEach(([id,g,s])=>{(f[id]=f[id]||[]).push(g>s?'V':g===s?'E':'D')})});
+ for(const id in f)f[id]=f[id].slice(-5);return f}
+const fmDots=id=>(FORMA[id]||[]).map(r=>`<i class="f${r}" title="${fmTxt[r]}"></i>`).join('');
+function fmInit(partidas){FORMA=fmCalc(partidas);
+ $('#fb').innerHTML=fmDots(C.clube_id)?`<span class="fm" style="margin:0">${fmDots(C.clube_id)}</span>`:'—';
+ $$('[data-f]').forEach(e=>e.innerHTML=fmDots(+e.dataset.f));quim();
+ api('jogadores/listar.php').then(d=>d.jogadores.forEach(x=>NOTAS[x.id]=x)).catch(()=>{})}
+
+/* química do XI: entrosamento por clube de origem + posição certa − números repetidos */
+function quim(){const el=$('#qm');if(!el||!F)return;
+ const xi=F.slots.map(s=>({s,j:byId(LINE[s])})),cl={},ns={};
+ xi.forEach(({j})=>{if(!j)return;cl[j.sigla_clube]=(cl[j.sigla_clube]||0)+1;const n=NUM[j.jogador_id];ns[n]=(ns[n]||0)+1});
+ let t=0;xi.forEach(({s,j})=>{if(!j)return;t+=j.posicao!==tipo(s)?.2:.4+.2*Math.min(3,cl[j.sigla_clube]-1)});
+ const ent=Math.round(t/F.slots.length*100),rep=Object.values(ns).reduce((a,v)=>a+(v>1?v-1:0),0),q=Math.max(0,ent-rep*10);
+ el.textContent=q;el.style.color=q>=80?'var(--g2)':q>=50?'var(--y)':'var(--r)';
+ el.parentElement.title=`Entrosamento ${ent}% · números repetidos: ${rep}`}
+const _pitch=pitch;pitch=function(){_pitch();quim()};
+
+/* carta do jogador (aparece no topo do diálogo) */
+function carta(j){const N=NOTAS[j.jogador_id]||{},tier=j.forca>=85?'ouro':j.forca>=75?'prata':'bronze',
+ st=[['ATA',N.nota_ataque],['PAS',N.nota_passe],['DEF',N.nota_defesa],['GOL',N.nota_goleiro]].filter(x=>x[1]>0);
+ return `<div class="carta ${tier}"><div class="ct"><div><b class="cov">${j.forca}</b><small>${j.posicao}</small>${crest(j.sigla_clube||'',26)}</div><span id="cs">${shirt(KIT,NUM[j.jogador_id],78)}</span></div><div class="cnm">${esc(j.jogador)}</div><div class="st">${st.map(([k,v])=>`<span><b>${v}</b> ${k}</span>`).join('')}</div></div>`}
+const _dlgBody=dlgBody;dlgBody=function(){_dlgBody();const j=byId(CUR);if(j)$('#dl').insertAdjacentHTML('afterbegin',carta(j))};
+$('#dl').addEventListener('input',e=>{if(e.target.id==='dn'&&$('#cs'))$('#cs').innerHTML=shirt(KIT,NUM[CUR],78)});
+
 async function novo(){$('#novo').classList.remove('hide');const d=await api('clubes/listar.php');
  $('#cb').innerHTML=d.clubes.map(c=>`<button class="btn d" data-c="${c.id}" style="display:flex;align-items:center;gap:10px;text-align:left">${crest(c.sigla,30)}<span>${esc(c.nome)}</span></button>`).join('');
  $('#cb').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;try{await api('carreira/criar.php',{method:'POST',body:{clube_id:+b.dataset.c,nome_save:$('#save').value}});location.reload()}catch(x){alert(x.message)}}}
@@ -152,8 +245,10 @@ async function novo(){$('#novo').classList.remove('hide');const d=await api('clu
  if(f.escalacao){F=FORM.find(x=>x.id===f.escalacao.formacao_id)||FORM[0];f.escalacao.jogadores.forEach(j=>{LINE[j.posicao_campo]=j.jogador_id;if(+j.numero_camisa>0)NUM[j.jogador_id]=+j.numero_camisa})}else F=FORM[0];
  ensureNums();$('#fm').value=F.id;autoFill();refreshAll();
  const r=await api('ranking.php',{query:{temporada_id:c.temporada_id}});
- $('#cl').innerHTML=r.ranking.slice(0,8).map(t=>`<tr class="${t.clube_id===c.clube_id?'me':''}"><td>${t.posicao}</td><td><span class="cell">${crest(t.sigla||'',20)}${esc(t.clube)}</span></td><td class="n hl">${t.pontos}</td><td class="n">${t.saldo_gols}</td></tr>`).join('');
+ $('#cl').innerHTML=r.ranking.slice(0,8).map(t=>`<tr class="${t.clube_id===c.clube_id?'me':''}"><td>${t.posicao}</td><td><span class="cell">${crest(t.sigla||'',20)}${esc(t.clube)}<span class="fm" data-f="${t.clube_id}"></span></span></td><td class="n hl">${t.pontos}</td><td class="n">${t.saldo_gols}</td></tr>`).join('');
  const a=await api('agenda/listar.php',{query:{temporada_id:c.temporada_id}});
+  agInit(a.partidas);
+ fmInit(a.partidas);
  const n=a.partidas.find(p=>p.status!=='FINALIZADA'&&(p.clube_casa_id===c.clube_id||p.clube_fora_id===c.clube_id));
  $('#rd').innerHTML=n?`<div class="row sp" style="margin-bottom:8px"><span class="cell">${crest(SIGLA[n.clube_casa_id]||'',34)}<b>${esc(n.clube_casa)}</b></span><span class="mut">x</span><span class="cell"><b>${esc(n.clube_fora)}</b>${crest(SIGLA[n.clube_fora_id]||'',34)}</span></div>Rodada ${n.rodada} · ${esc(n.data_hora)}`:'Sem próxima partida.'})();
 </script>
