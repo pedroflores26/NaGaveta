@@ -1,6 +1,6 @@
 <?php
 function topo(string $titulo, string $ativo = '', bool $publico = false): void {
-  $links = ['carreira.php'=>'Carreira','mercado.php'=>'Mercado','classificacao.php'=>'Ranking','partidas.php'=>'Partidas','simulacao.php'=>'Simulação','diretoria.php'=>'Diretoria'];
+    $links = ['carreira.php'=>'Carreira','mercado.php'=>'Mercado','classificacao.php'=>'Ranking','partidas.php'=>'Partidas','diretoria.php'=>'Diretoria'];
   echo '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.htmlspecialchars($titulo).' · Na Gaveta</title><link rel="stylesheet" href="assets/style.css"><script src="assets/app.js"></script></head><body'.($publico?' data-auth="public"':'').'>';
   if ($publico) return;
   echo '<header class="top"><a class="logo" href="modos.php">NA GAVETA</a><nav class="nav">';
