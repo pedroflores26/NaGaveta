@@ -11,7 +11,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 async function header(){
   try{const m=await api('me.php');
     const a=$('#av');if(a)a.textContent=m.usuario.nome.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase();
-    try{const c=(await api('carreira/atual.php')).carreira;window.EQUIPE={id:c.equipe_id,saldo:c.saldo}}catch(e){window.EQUIPE=null}
+       try{const c=(await api('carreira/atual.php')).carreira;window.EQUIPE={id:c.equipe_id,saldo:c.saldo};const tp=$('#temp');if(tp&&c.numero){tp.textContent='Temporada '+c.numero+' · '+c.ano;tp.style.display=''}}catch(e){window.EQUIPE=null}
     const sd=$('#saldo');if(sd)sd.textContent=brl(EQUIPE?EQUIPE.saldo:0);
     return m.usuario}catch(err){}}
 async function carreira(){try{return (await api('carreira/atual.php')).carreira}catch(e){

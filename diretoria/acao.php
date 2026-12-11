@@ -152,7 +152,7 @@ try {
     $saldo = (float) $s->fetchColumn();
 
     $s = $pdo->prepare("SELECT id, remetente, titulo, texto, tom, lida, DATE_FORMAT(criada_em, '%d/%m %H:%i') AS quando
-        FROM diretoria_msgs WHERE carreira_id = ? ORDER BY id DESC LIMIT 40");
+FROM diretoria_msgs WHERE carreira_id = ? AND titulo <> '' ORDER BY id DESC LIMIT 40");
     $s->execute([$c['carreira_id']]);
     $msgs = array_map(function ($m) { $m['lida'] = (int) $m['lida']; return $m; }, $s->fetchAll());
     $naoLidas = count(array_filter($msgs, fn($m) => !$m['lida']));

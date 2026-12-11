@@ -230,9 +230,12 @@ function carta(j){const N=NOTAS[j.jogador_id]||{},tier=j.forca>=85?'ouro':j.forc
 const _dlgBody=dlgBody;dlgBody=function(){_dlgBody();const j=byId(CUR);if(j)$('#dl').insertAdjacentHTML('afterbegin',carta(j))};
 $('#dl').addEventListener('input',e=>{if(e.target.id==='dn'&&$('#cs'))$('#cs').innerHTML=shirt(KIT,NUM[CUR],78)});
 
-async function novo(){$('#novo').classList.remove('hide');const d=await api('clubes/listar.php');
- $('#cb').innerHTML=d.clubes.map(c=>`<button class="btn d" data-c="${c.id}" style="display:flex;align-items:center;gap:10px;text-align:left">${crest(c.sigla,30)}<span>${esc(c.nome)}</span></button>`).join('');
- $('#cb').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;try{await api('carreira/criar.php',{method:'POST',body:{clube_id:+b.dataset.c,nome_save:$('#save').value}});location.reload()}catch(x){alert(x.message)}}}
+async function novo(){$('#novo').classList.remove('hide');
+ let T=null;try{T=(await api('carreira/trocar_clube.php')).troca}catch(e){}
+ if(T)$('#novo').insertAdjacentHTML('afterbegin',`<div class="card" style="margin-bottom:14px"><h3>Você deixou o ${esc(T.clube)}</h3><p class="mut">A temporada ${T.ano} continua de onde você parou. Escolha o seu novo clube.</p></div>`);
+ const d=await api('clubes/listar.php');
+ $('#cb').innerHTML=d.clubes.filter(c=>!T||c.id!==T.clube_id).map(c=>`<button class="btn d" data-c="${c.id}" style="display:flex;align-items:center;gap:10px;text-align:left">${crest(c.sigla,30)}<span>${esc(c.nome)}</span></button>`).join('');
+ $('#cb').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;try{await api(T?'carreira/trocar_clube.php':'carreira/criar.php',{method:'POST',body:{clube_id:+b.dataset.c,nome_save:$('#save').value}});location.reload()}catch(x){alert(x.message)}}}
 
 (async()=>{await header();let c;try{c=(await api('carreira/atual.php')).carreira}catch(e){if(e.status===404)return novo();return $('#main-msg').textContent=e.message}
  window.C=c;SG=c.sigla||'';$('#jogo').classList.remove('hide');
@@ -250,6 +253,7 @@ async function novo(){$('#novo').classList.remove('hide');const d=await api('clu
   agInit(a.partidas);
  fmInit(a.partidas);
  const n=a.partidas.find(p=>p.status!=='FINALIZADA'&&(p.clube_casa_id===c.clube_id||p.clube_fora_id===c.clube_id));
- $('#rd').innerHTML=n?`<div class="row sp" style="margin-bottom:8px"><span class="cell">${crest(SIGLA[n.clube_casa_id]||'',34)}<b>${esc(n.clube_casa)}</b></span><span class="mut">x</span><span class="cell"><b>${esc(n.clube_fora)}</b>${crest(SIGLA[n.clube_fora_id]||'',34)}</span></div>Rodada ${n.rodada} · ${esc(n.data_hora)}`:'Sem próxima partida.'})();
+ $('#rd').innerHTML=n?`<div class="row sp" style="margin-bottom:8px"><span class="cell">${crest(SIGLA[n.clube_casa_id]||'',34)}<b>${esc(n.clube_casa)}</b></span><span class="mut">x</span><span class="cell"><b>${esc(n.clube_fora)}</b>${crest(SIGLA[n.clube_fora_id]||'',34)}</span></div>Rodada ${n.rodada} · ${esc(n.data_hora)}`:`<div class="row sp"><b>Temporada ${c.ano} encerrada</b><button class="btn y" id="nt">Iniciar temporada ${c.ano+1}</button></div>`;
+ const bt=$('#nt');if(bt)bt.onclick=async()=>{if(!confirm('Encerrar a temporada ${c.ano}? As partidas que faltarem serão simuladas.'))return;bt.disabled=true;try{await api('carreira/nova_temporada.php',{method:'POST',body:{}});location.reload()}catch(x){alert(x.message);bt.disabled=false}}})();
 </script>
 <?php rodape();

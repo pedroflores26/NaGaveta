@@ -5,6 +5,6 @@ function topo(string $titulo, string $ativo = '', bool $publico = false): void {
   if ($publico) return;
   echo '<header class="top"><a class="logo" href="modos.php">NA GAVETA</a><nav class="nav">';
   foreach ($links as $u=>$n) echo '<a href="'.$u.'"'.($ativo===$u?' class="on"':'').'>'.$n.'</a>';
-  echo '</nav><div class="row"><span class="pill"><i class="coin"></i><span id="saldo">R$ 0,00</span></span><a href="#" onclick="sair();return false" class="av" id="av" title="Sair">GS</a></div></header><main><div id="main-msg"></div>';
+  echo '</nav><div class="row"><span class="pill" id="temp" style="display:none"></span><span class="pill"><i class="coin"></i><span id="saldo">R$ 0,00</span></span><a href="#" onclick="sair();return false" class="av" id="av" title="Sair">GS</a></div></header><main><div id="main-msg"></div>';
 }
 function rodape(): void { echo '</main></body></html>'; }
