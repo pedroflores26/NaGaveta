@@ -23,7 +23,7 @@ try {
     }
 
     // Equipe, carreira e temporada 1
-    $pdo->prepare("INSERT INTO equipes (usuario_id, clube_id, nome, modo, saldo) VALUES (?, ?, ?, 'CARREIRA', 100.00)")
+    $pdo->prepare("INSERT INTO equipes (usuario_id, clube_id, nome, modo, saldo) VALUES (?, ?, ?, 'CARREIRA', 20000.00)")
         ->execute([$usuarioId, $clubeId, $meu['nome']]);
     $equipeId = (int) $pdo->lastInsertId();
     $pdo->prepare("INSERT INTO carreiras (usuario_id, equipe_id, clube_id, nome_save) VALUES (?, ?, ?, ?)")
